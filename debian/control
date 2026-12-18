@@ -1,0 +1,22 @@
+Source: sofia2
+Section: science
+Priority: optional
+Maintainer: KERN packaging <packaging@kernsuite.info>
+Build-Depends: debhelper-compat (= 13),
+ wcslib-dev
+Standards-Version: 4.7.2.0
+Homepage: https://gitlab.com/SoFiA-Admin/SoFiA-2
+Vcs-Browser: https://github.com/kernsuite-debian/sofia2
+Vcs-Git: https://github.com/kernsuite-debian/sofia2.git
+Rules-Requires-Root: no
+
+Package: sofia2
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: HI Source Finding Application, version 2
+ SoFiA finds and characterises sources, originally galaxies, in 3D
+ extragalactic HI data cubes. It is fast, multi-threaded (OpenMP) and
+ writes source catalogues, masks, moment maps and cubelets.
+ .
+ The program is installed as /usr/bin/sofia; a template parameter file is
+ /usr/share/sofia2/template_par_file.par.

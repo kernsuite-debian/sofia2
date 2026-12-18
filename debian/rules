@@ -1,0 +1,19 @@
+#!/usr/bin/make -f
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+%:
+	dh $@
+
+# The Makefile sets its own CFLAGS/LDFLAGS; pass Debian's (hardening) in too.
+override_dh_auto_build:
+	$(MAKE) OMP=true \
+	        CFLAGS="--std=c99 -Wall -Wextra -Wno-unknown-pragmas -Wno-unused-function $(CFLAGS) -O3" \
+	        CPPFLAGS="$(CPPFLAGS)" \
+	        LDFLAGS="$(LDFLAGS) -lm -lwcs"
+
+override_dh_auto_install:
+	install -Dm755 sofia debian/sofia2/usr/bin/sofia
+	install -Dm644 template_par_file.par debian/sofia2/usr/share/sofia2/template_par_file.par
+
+override_dh_auto_test:
